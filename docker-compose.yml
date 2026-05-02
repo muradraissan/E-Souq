@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: souq
+      POSTGRES_PASSWORD: souq
+      POSTGRES_DB: souq
+      TZ: Asia/Baghdad
+      PGTZ: Asia/Baghdad
+    ports:
+      - "5432:5432"
+    volumes:
+      - souq_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U souq -d souq"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  souq_pg_data:

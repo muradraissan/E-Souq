@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: 248 250 252;       /* ink-50 */
+  --color-fg: 15 23 42;          /* ink-900 */
+  --color-brand: 234 88 12;      /* brand-600 */
+  --color-border: 226 232 240;   /* ink-200 */
+}
+
+html {
+  /* dir="rtl" set on <html> in app/layout.tsx */
+  font-family: var(--font-sans), Tajawal, Cairo, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-fg));
+  font-feature-settings: "kern", "liga";
+  min-height: 100vh;
+}
+
+/* Make the default focus ring visible and brand-tinted across all primitives. */
+:where(button, a, input, textarea, select, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid rgb(var(--color-brand));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Native form elements ship with LTR-leaning quirks; force inheritance. */
+input, textarea, select, button {
+  direction: inherit;
+  text-align: inherit;
+  font: inherit;
+}
+
+/* Number inputs in RTL: keep digits LTR but cell aligned to start. */
+input[type="tel"], input[type="number"], input[inputmode="numeric"] {
+  direction: ltr;
+  text-align: end;
+}
+
+/* Visually-hidden helper for screen-reader-only labels */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
